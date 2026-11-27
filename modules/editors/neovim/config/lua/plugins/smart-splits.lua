@@ -11,8 +11,8 @@ return {
         },
       },
       {
-        "sfrieds3/smart-splits-backend-rex",
-        version = "^0.2.0",
+        "rawnly/smart-splits-backend-rex",
+        version = "^0.0.4",
       },
     },
     opts = {
