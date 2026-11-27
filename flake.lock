@@ -63,11 +63,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793121878,
-        "narHash": "sha256-tPsWxWq53q0xrjdDqloAiKOSyO/dVmzxJ6D3G7GezIQ=",
+        "lastModified": 1795726428,
+        "narHash": "sha256-4HyfEbY4mED+ipqaFJnOxwgzKrGsIQ7eFs7/X/SuKuo=",
         "owner": "wheelibin",
         "repo": "qrypad",
-        "rev": "51a3457ba3cf820812a3a3cf1da62314ff260ce6",
+        "rev": "8f1b9e2b8abd56d235a4311e4d9afc87753d94e2",
         "type": "github"
       },
       "original": {
