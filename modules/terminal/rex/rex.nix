@@ -18,14 +18,14 @@ in
     "Workspace.terminalFontName" = "Atkinson Hyperlegible Mono";
     "Workspace.terminalFontStyle" = "ExtraLight";
     "Workspace.terminalFontPointSize" = 20.0;
-    "Workspace.terminalCellHeightPercent" = -8.0; # Ghostty's adjust-cell-height
+    "Workspace.terminalCellHeightPercent" = -4.0;
     "Workspace.terminalFontSmoothing" = false;
     "Workspace.terminalOptionKeyBehavior" = "actsAsAlt";
     "Workspace.terminalUseThemePalette" = false;
     "Workspace.lightThemeID" = "merino-light";
     "Workspace.interfaceStyle" = "blendTheme";
-    "Workspace.usesPaneGlass" = true;
-    "Workspace.animationStyle" = "snappy";
+    "Workspace.usesPaneGlass" = false;
+    "Workspace.animationStyle" = "off";
     "Workspace.inactivePaneFadeMode" = "both";
     "Workspace.usesStandardInactiveWindowPaneStyles" = true;
     "Workspace.showsPaneHeaders" = false;
