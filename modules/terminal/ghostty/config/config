@@ -2,6 +2,7 @@
 # theme comes from theme.nix
 config-file                      = theme.conf
 
+font-family                      = Atkinson Hyperlegible Mono ExtraLight
 font-family                      = JetBrainsMonoNL NFM ExtraLight
 font-size                        = 24              
 adjust-cell-height               = -8%

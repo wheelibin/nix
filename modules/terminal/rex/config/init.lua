@@ -98,18 +98,36 @@ rex.action({
 	end,
 })
 
--- smart-splits: alt+m/n/e/i move between Rex panes, and pass through to nvim/tmux so
+-- smart-splits: alt+m/n/e/i move between Rex panes, but pass through to nvim/tmux/ssh so
 -- smart-splits there moves between its windows and hands off to Rex at the edge.
--- Loads the Rex half of the backend from the checkout lazy.nvim installs.
-local splits_path = os.getenv("HOME") .. "/.local/share/nvim/lazy/smart-splits-backend-rex/rex/?.lua"
-local ok, splits = pcall(function()
-	package.path = splits_path .. ";" .. package.path
-	return require("smart-splits-backend-rex")
-end)
-if ok then
-	for key, direction in pairs({ m = "left", n = "down", e = "up", i = "right" }) do
-		rex.bind("alt+" .. key, splits.focus(direction))
+local passthrough = { nvim = true, vim = true, tmux = true, ssh = true, mosh = true, ["mosh-client"] = true }
+local function owns_keys(proc)
+	for _, field in ipairs({ "name", "path", "argv0" }) do
+		local name = type(proc[field]) == "string" and proc[field]:match("([^/]+)$")
+		if name and passthrough[name] then
+			return true
+		end
 	end
-else
-	rex.log("warn", "smart-splits-backend-rex not found; open nvim once so lazy.nvim installs it, then reload")
+	return false
+end
+
+for key, direction in pairs({ m = "left", n = "down", e = "up", i = "right" }) do
+	rex.bind("alt+" .. key, function(ctx)
+		if not ctx.session_id or not ctx.block_id then
+			return false
+		end
+		local proc = rex.call("com.superlogical.terminal.process", { session_id = ctx.session_id, block_id = ctx.block_id })
+		if not proc or type(proc.foreground) ~= "table" then
+			return false
+		end
+		if owns_keys(proc.foreground) then
+			return false
+		end
+		for _, ancestor in ipairs(proc.ancestors or {}) do
+			if owns_keys(ancestor) then
+				return false
+			end
+		end
+		return rex.call("session.focus_direction", { session_id = ctx.session_id, direction = direction, wrap = true }) ~= nil
+	end)
 end

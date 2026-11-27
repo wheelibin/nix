@@ -15,7 +15,7 @@ in
   # undocumented, so a Rex update may rename them; Rex may need a restart to pick up changes.
   # Not pinned: darkThemeID (set by the theme import below), sidebarCollapsed (cmd+/ state).
   targets.darwin.defaults."com.superlogical.rex" = {
-    "Workspace.terminalFontName" = "JetBrainsMonoNL Nerd Font Mono";
+    "Workspace.terminalFontName" = "Atkinson Hyperlegible Mono";
     "Workspace.terminalFontStyle" = "ExtraLight";
     "Workspace.terminalFontPointSize" = 20.0;
     "Workspace.terminalCellHeightPercent" = -8.0; # Ghostty's adjust-cell-height
