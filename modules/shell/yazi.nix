@@ -232,7 +232,7 @@ in
       opener = {
         edit = [
           {
-            run = ''nvim "$@"'';
+            run = "nvim %s";
             block = true;
             desc = "Neovim";
           }
@@ -240,21 +240,23 @@ in
 
         open = [
           {
-            run = ''open "$@"'';
+            run = "open %s";
+            orphan = true;
             desc = "Open";
           }
         ];
 
         reveal = [
           {
-            run = ''open -R "$1"'';
+            run = "open -R %s1";
+            orphan = true;
             desc = "Reveal in Finder";
           }
         ];
 
         extract = [
           {
-            run = ''unzip "$@"'';
+            run = "unzip %s";
             desc = "Extract zip";
           }
         ];
